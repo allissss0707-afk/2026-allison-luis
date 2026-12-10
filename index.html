@@ -4,288 +4,196 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UniLocate · ULEAM Manta</title>
+<meta name="description" content="Portal institucional de reporte y recuperación de objetos perdidos de la ULEAM, Campus Manta.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 <style>
-:root {
-    --uleam-green: #00563B;
-    --uleam-dark: #003825;
-    --uleam-light: #E6F4EE;
-    --bg-main: #F4F6F9;
-    --card-bg: #FFFFFF;
-    --text-main: #1E293B;
-    --text-mut: #64748B;
-    --border-color: #E2E8F0;
-    --shadow: 0 10px 25px -5px rgba(0, 86, 59, 0.08), 0 8px 10px -6px rgba(0, 86, 59, 0.04);
-}
-
-[data-theme="dark"] {
-    --bg-main: #0B132B;
-    --card-bg: #1C2541;
-    --text-main: #E2E8F0;
-    --text-mut: #94A3B8;
-    --border-color: #2D3748;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Inter', sans-serif; background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
-
-/* Barra de Navegación */
-header {
-    position: sticky; top: 0; z-index: 1000; background: var(--card-bg);
-    border-bottom: 1px solid var(--border-color); display: flex; align-items: center;
-    padding: 12px 32px; justify-content: space-between; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-}
-.logo { font-weight: 800; font-size: 18px; color: var(--uleam-green); text-decoration: none; display: flex; align-items: center; gap: 8px; }
-nav { display: flex; gap: 8px; align-items: center; }
-nav a {
-    padding: 8px 14px; border-radius: 8px; color: var(--text-main); text-decoration: none;
-    font-weight: 600; font-size: 14px; transition: all 0.2s;
-}
-nav a:hover { background: var(--uleam-light); color: var(--uleam-green); }
-nav a[aria-current=page] { background: var(--uleam-green); color: #fff; }
-
-/* Botones & Inputs */
-.btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 600; font-size: 14px;
-    cursor: pointer; background: var(--uleam-green); color: #fff; text-decoration: none; transition: all 0.2s; width: 100%;
-}
-.btn:hover { background: var(--uleam-dark); }
-.btn.alt { background: var(--uleam-light); color: var(--uleam-green); }
-.btn.alt:hover { background: #d0e8df; }
-.btn.sm { padding: 6px 12px; font-size: 13px; width: auto; }
-
-main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
-.view { display: none; } .view.on { display: block; animation: fadeIn 0.25s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-/* Secciones & Hero */
-.hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; padding: 20px 0 30px; }
-.hero h1 { font-size: clamp(32px, 4.5vw, 48px); font-weight: 800; color: var(--uleam-green); line-height: 1.15; margin-bottom: 14px; }
-.hero p { font-size: 16px; color: var(--text-mut); margin-bottom: 20px; }
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-size: 24px; }
-.tiles span {
-    background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px;
-    aspect-ratio: 1; display: grid; place-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-}
-
-/* Estadísticas y Paneles */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0 30px; }
-.stat { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
-.stat b { display: block; font-size: 32px; color: var(--uleam-green); font-weight: 800; }
-.stat small { color: var(--text-mut); font-weight: 500; font-size: 13px; }
-
-/* Filtros y Formularios */
-.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
-label { display: block; font-weight: 600; font-size: 12px; margin-bottom: 4px; color: var(--text-mut); text-transform: uppercase; letter-spacing: 0.5px; }
-input, select, textarea {
-    width: 100%; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 10px;
-    background: var(--card-bg); color: var(--text-main); font: inherit; font-size: 14px; outline: none; transition: border-color 0.2s;
-}
-input:focus, select:focus, textarea:focus { border-color: var(--uleam-green); box-shadow: 0 0 0 3px rgba(0,86,59,0.1); }
-
-/* Catálogo y Tarjetas */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform 0.2s; }
-.card:hover { transform: translateY(-3px); }
-.card img, .ph { width: 100%; height: 130px; object-fit: cover; background: var(--uleam-light); display: grid; place-items: center; font-size: 42px; }
-.card .b { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-.card h3 { font-size: 16px; font-weight: 700; color: var(--text-main); }
-.card small { color: var(--text-mut); font-size: 12px; }
-.tag { align-self: flex-start; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--uleam-light); color: var(--uleam-green); text-transform: uppercase; }
-
-/* Formularios estructurados */
-form { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; box-shadow: var(--shadow); max-width: 840px; margin: 0 auto; }
-form .full { grid-column: 1 / -1; }
-.err { color: #DC2626; font-size: 11px; min-height: 14px; margin-top: 2px; }
-.panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px; }
-
-/* Mapa y Facultades */
-.map-container { width: 100%; border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--border-color); text-align: center; }
-.map-container img { width: 100%; height: auto; display: block; max-height: 550px; object-fit: contain; }
-.fac-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
-.fac-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
-.fac-card h3 { color: var(--uleam-green); font-size: 16px; font-weight: 700; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
-.fac-card ul { padding-left: 16px; color: var(--text-mut); font-size: 13px; display: grid; gap: 3px; }
-
-/* Notificaciones Toast */
-#toast { position: fixed; right: 20px; bottom: 20px; display: grid; gap: 8px; z-index: 10000; }
-#toast div { background: var(--uleam-green); color: #fff; padding: 12px 18px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); font-weight: 600; font-size: 13px; }
-
-@media(max-width: 768px) { .hero { grid-template-columns: 1fr; text-align: center; } .hero div div.row { justify-content: center; } header { padding: 10px 16px; } }
+:root{--uleam-green:#00563B;--uleam-dark:#003825;--uleam-light:#E6F4EE;--gold:#B8892B;--bg-main:#F4F6F5;--card-bg:#fff;--text-main:#17231e;--text-mut:#5d6b64;--border-color:#dfe6e2;--bad:#b42318;--ok:#157347;--shadow:0 1px 2px rgba(16,40,30,.06),0 6px 18px rgba(0,86,59,.07);--hero:linear-gradient(135deg,#032d20 0%,#00563B 60%,#0b6f4c 100%)}
+[data-theme=dark]{--uleam-green:#34b883;--uleam-dark:#4fd1a0;--uleam-light:#1a2b3a;--bg-main:#0B132B;--card-bg:#1C2541;--text-main:#E2E8F0;--text-mut:#94A3B8;--border-color:#2D3748;--shadow:none;--hero:linear-gradient(135deg,#050c1f,#0f2a3a)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg-main);color:var(--text-main);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}.hide{display:none!important}
+.topbar{background:#032d20;color:#cfe6dc;font-size:12.5px;padding:7px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.topbar b{color:#fff}
+header{position:sticky;top:0;z-index:1000;background:var(--card-bg);border-bottom:1px solid var(--border-color);box-shadow:var(--shadow)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--uleam-green);text-decoration:none;white-space:nowrap}
+.logo .mk{width:36px;height:36px;border-radius:10px;background:var(--uleam-green);color:#fff;display:grid;place-items:center;font-size:18px}
+.logo small{display:block;font-size:10.5px;font-weight:600;color:var(--text-mut);letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+nav a{padding:9px 14px;border-radius:9px;color:var(--text-main);text-decoration:none;font-weight:600;font-size:14.5px;position:relative;transition:.15s}
+nav a:hover{background:var(--uleam-light);color:var(--uleam-green)}
+nav a[aria-current=page]{background:var(--uleam-light);color:var(--uleam-green)}nav a[aria-current=page]:after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;background:var(--gold);border-radius:2px}
+.hr{display:flex;align-items:center;gap:10px}.uchip{display:flex;align-items:center;gap:10px;padding:4px 4px 4px 12px;border:1px solid var(--border-color);border-radius:12px}.uchip .m{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;font:600 14.5px Inter,sans-serif;cursor:pointer;background:var(--uleam-green);color:#fff;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--uleam-dark);transform:translateY(-1px)}[data-theme=dark] .btn{color:#06121a}
+.btn.alt{background:var(--uleam-light);color:var(--uleam-green)}.btn.alt:hover{filter:brightness(.96)}.btn.gold{background:var(--gold);color:#fff}.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}.btn.ok{background:var(--ok);color:#fff}.btn.bad{background:var(--bad);color:#fff}.btn.block{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.view{display:none}.view.on{display:block;animation:fi .3s ease}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.09),transparent 45%),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 22px)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center;padding:64px 22px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e9d28a;border:1px solid rgba(233,210,138,.4);padding:5px 12px;border-radius:99px;margin-bottom:16px}
+.hero h1{font-size:clamp(32px,4.4vw,46px);line-height:1.08;margin-bottom:14px;letter-spacing:-.025em;font-weight:800}.hero p{color:#cfe6dc;font-size:17px;margin-bottom:24px;max-width:540px}
+.hsearch{display:flex;gap:8px;background:#fff;border-radius:14px;padding:6px;max-width:560px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.hsearch input{border:0;box-shadow:none!important;background:transparent;color:#17231e;flex:1}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tiles span{aspect-ratio:1;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-size:28px;color:#e9d28a}
+.band{background:var(--card-bg);border-bottom:1px solid var(--border-color)}.band .wrap{padding-top:30px;padding-bottom:26px}
+.crumb{font-size:13px;color:var(--text-mut);margin-bottom:8px}.crumb b{color:var(--uleam-green)}.band h1{font-size:29px;letter-spacing:-.02em}.band p{color:var(--text-mut);margin-top:6px;max-width:720px}
+.band h1:after{content:"";display:block;width:54px;height:3px;background:var(--gold);border-radius:3px;margin-top:12px}
+.sec{padding:30px 0 56px}h2{font-size:20px;letter-spacing:-.01em;margin-bottom:12px}.sech{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:34px 0 14px;flex-wrap:wrap}.sech h2{margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:-34px 0 8px;position:relative}.stats.flat{margin:0 0 18px}
+.stat{background:var(--card-bg);border:1px solid var(--border-color);border-radius:16px;padding:20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px}
+.stat b{display:block;font-size:30px;color:var(--uleam-green);line-height:1;font-weight:800}.stat small{color:var(--text-mut);font-weight:500;font-size:13px}
+.sico{width:46px;height:46px;border-radius:12px;background:var(--uleam-light);color:var(--uleam-green);display:grid;place-items:center;font-size:21px;flex:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.step{background:var(--card-bg);border:1px solid var(--border-color);border-radius:16px;padding:20px;position:relative;box-shadow:var(--shadow)}
+.step .n{position:absolute;top:12px;right:16px;font-weight:800;font-size:30px;color:var(--border-color)}.step .sico{margin-bottom:12px}.step b{display:block;margin-bottom:4px}.step p{color:var(--text-mut);font-size:14px}
+label{display:block;font-weight:700;font-size:11.5px;margin-bottom:5px;color:var(--text-mut);text-transform:uppercase;letter-spacing:.06em}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--border-color);border-radius:10px;background:var(--card-bg);color:var(--text-main);font:inherit;font-size:14.5px;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--uleam-green);box-shadow:0 0 0 3px rgba(0,86,59,.14)}input[readonly]{opacity:.75;background:var(--uleam-light)}
+.panel{background:var(--card-bg);border:1px solid var(--border-color);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:.18s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,60,40,.14)}
+.card img,.ph{width:100%;height:150px;object-fit:cover;background:linear-gradient(135deg,var(--uleam-light),var(--border-color));display:grid;place-items:center;font-size:46px;color:var(--uleam-green)}
+.card .b{padding:16px;display:flex;flex-direction:column;gap:5px;flex:1}.card h3{font-size:16px;font-weight:700}.card small{color:var(--text-mut);font-size:12.5px;display:flex;gap:7px;align-items:center}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--uleam-light);color:var(--uleam-green);white-space:nowrap}
+.t-proceso,.t-pendiente{background:#fef3c7;color:#92400e}.t-entregado,.t-aprobado{background:#dbeafe;color:#1e40af}.t-rechazado{background:#fee2e2;color:#991b1b}.t-buscando{background:#ede9fe;color:#5b21b6}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:28px;color:var(--text-mut);font-size:14px;font-weight:600}
+.empty{text-align:center;color:var(--text-mut);padding:44px 10px;border:1px dashed var(--border-color);border-radius:16px;background:var(--card-bg);margin-top:20px}
+form.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px;margin:0 auto 20px}form .full{grid-column:1/-1}
+.err{color:var(--bad);font-size:11.5px;min-height:15px;margin-top:3px;font-weight:500}
+.map-container{border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--border-color);text-align:center}.map-container img{width:100%;max-height:560px;object-fit:contain;display:block}
+.fac-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.fac-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.fac-card h3{color:var(--uleam-green);font-size:15.5px;margin-bottom:10px;border-bottom:1px solid var(--border-color);padding-bottom:8px}.fac-card ul{padding-left:18px;color:var(--text-mut);font-size:13.5px;display:grid;gap:3px}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-mut);padding:10px;border-bottom:2px solid var(--border-color)}.tbl td{padding:12px 10px;border-bottom:1px solid var(--border-color);vertical-align:top}.scroll{overflow-x:auto}
+.quote{background:var(--bg-main);padding:9px 12px;border-radius:10px;margin-top:6px;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(3,25,18,.65);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:2000;padding:14px}.modal.on{display:flex}
+.mb{background:var(--card-bg);border-radius:20px;padding:26px;max-width:580px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}.mb .fm{max-width:none;margin:0}
+canvas{width:100%;height:140px;background:#fff;border:2px dashed var(--border-color);border-radius:11px;touch-action:none}
+#toast{position:fixed;right:20px;bottom:20px;display:grid;gap:8px;z-index:10000}#toast div{background:#0b1f17;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.25);font-weight:600;font-size:13.5px;border-left:4px solid var(--gold);max-width:340px}
+footer{background:#032d20;color:#b9d2c6}.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-top:44px;padding-bottom:30px}footer b{color:#fff;display:block;margin-bottom:10px}footer a{display:block;color:#b9d2c6;text-decoration:none;font-size:14px;margin:6px 0}footer a:hover{color:#fff}footer p{font-size:14px}
+.legal{border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:12.5px;padding:16px 22px;color:#8fb3a2}
+#gate{position:fixed;inset:0;z-index:3000;background:var(--bg-main);display:grid;grid-template-columns:1.1fr 1fr;overflow:auto}
+.gl{background:var(--hero);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center;position:relative}.gl>*{position:relative}
+.gbrand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;margin-bottom:34px}.gbrand .mk{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:21px;color:#e9d28a}
+.gl h1{font-size:36px;line-height:1.12;letter-spacing:-.02em;margin-bottom:14px}.gl p{color:#cfe6dc;font-size:16.5px;max-width:480px;margin-bottom:26px}
+.gl ul{list-style:none;display:grid;gap:12px}.gl li{display:flex;gap:10px;align-items:center;color:#e3f1ea;font-size:15px}.gl li i{color:#e9d28a;font-size:19px}
+.gr{display:grid;place-items:center;padding:30px}.gcard{width:100%;max-width:440px}.gcard h2{font-size:26px;margin:10px 0 6px}.eb2{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 20px}.roles div{border:1px solid var(--border-color);border-radius:12px;padding:10px 12px;background:var(--card-bg)}.roles b{display:block;font-size:13px}.roles span{font-size:12px;color:var(--text-mut)}
+.gfoot{text-align:center;font-size:12.5px;color:var(--text-mut);margin-top:26px}
+@media(max-width:860px){.hero-in,.fgrid,#gate{grid-template-columns:1fr}.hero-in{padding:40px 22px}.stats{margin-top:20px}header .wrap{flex-wrap:wrap}.gl{padding:30px 24px}.gl ul{display:none}.uchip .m{display:none}}
 </style>
 </head>
 <body>
 
-<header>
-<a class="logo" href="#inicio"><i class="bi bi-geo-alt-fill text-warning"></i> UniLocate · ULEAM</a>
-<nav id="nav" aria-label="Principal">
-<a href="#inicio">Inicio</a>
-<a href="#catalogo">Catálogo</a>
-<a href="#hallazgo">Reportar Hallazgo</a>
-<a href="#perdido">Perdí Algo</a>
-<a href="#punto">Mapa & Facultades</a>
-<a href="#admin">Admin</a>
-</nav>
-<button class="btn alt sm" id="dark" aria-label="Cambiar modo oscuro"><i class="bi bi-moon-fill"></i></button>
-</header>
+<!-- ACCESO INSTITUCIONAL -->
+<div id="gate"><div class="gl"><div class="gbrand"><span class="mk"><i class="bi bi-geo-alt-fill"></i></span>UniLocate · ULEAM</div>
+<h1>Recupera lo que perdiste en el campus</h1><p>Portal institucional de la Universidad Laica Eloy Alfaro de Manabí para reportar, buscar y recuperar objetos perdidos de forma segura.</p>
+<ul><li><i class="bi bi-search"></i>Catálogo con filtros por facultad, bloque y fecha</li><li><i class="bi bi-shield-check"></i>Verificación de propiedad antes de cada entrega</li><li><i class="bi bi-pen"></i>Entrega formal con registro fotográfico y firma</li></ul></div>
+<div class="gr"><div class="gcard">
+<div id="g1"><span class="eb2">Acceso institucional</span><h2>Ingresa con tu correo ULEAM</h2><p class="m" style="color:var(--text-mut)">Identificaremos tu perfil automáticamente según tu correo.</p>
+<label style="margin-top:16px" for="gem">Correo institucional</label><input id="gem" type="email" placeholder="usuario@live.uleam.edu.ec" autocomplete="email">
+<div class="roles"><div><b>Estudiante</b><span>@live.uleam.edu.ec</span></div><div><b>Administrador / Personal</b><span>@uleam.edu.ec</span></div></div>
+<button class="btn block" id="gnext" style="padding:13px">Continuar</button></div>
+<div id="g2" class="hide"><span class="eb2">Personal autorizado</span><h2>Verificación de administrador</h2><p id="gwho" style="color:var(--text-mut)"></p>
+<label style="margin-top:16px" for="gpw">Contraseña</label><input id="gpw" type="password" autocomplete="current-password"><div class="row" style="margin-top:20px"><button class="btn alt" id="gback">Atrás</button><button class="btn" id="glogin" style="flex:1">Ingresar al panel</button></div></div>
+<p class="gfoot">Universidad Laica Eloy Alfaro de Manabí · Campus Manta</p></div></div></div>
+
+<div class="topbar"><div class="wrap"><span><b>Universidad Laica Eloy Alfaro de Manabí</b> · Campus Manta</span><span>Sistema de gestión de objetos perdidos y hallados</span></div></div>
+<header><div class="wrap">
+<a class="logo" href="#inicio"><span class="mk"><i class="bi bi-geo-alt-fill"></i></span><span>UniLocate<small>ULEAM · Manta</small></span></a>
+<nav id="nav" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#hallazgo">Reportar Hallazgo</a><a href="#perdido">Perdí Algo</a><a href="#punto">Mapa &amp; Facultades</a><a href="#admin" id="navadm" class="hide">Admin</a></nav>
+<div class="hr"><div id="uchip" class="uchip hide"><span id="urole" class="tag"></span><span id="uem" class="m"></span><button class="btn alt sm" id="uout"><i class="bi bi-box-arrow-right"></i>Salir</button></div><button class="btn alt sm" id="dark" aria-label="Cambiar modo oscuro"><i class="bi bi-moon-fill"></i></button></div>
+</div></header>
 
 <main>
 <section class="view" id="v-inicio">
-<div class="hero">
-<div>
-<h1>Portal Oficial UniLocate</h1>
-<p>Sistema institucional avanzado de rastreo, geolocalización y recuperación eficiente de objetos perdidos en el campus Manta.</p>
-<div class="row" style="display:flex; gap:10px;">
-<a class="btn" href="#hallazgo" style="width:auto;"><i class="bi bi-plus-circle"></i> Reportar Hallazgo</a>
-<a class="btn alt" href="#catalogo" style="width:auto;"><i class="bi bi-search"></i> Ver Catálogo</a>
-</div>
-</div>
-<div class="tiles" aria-hidden="true"><span>🪪</span><span>🔑</span><span>🎒</span><span>🧥</span><span>🧴</span><span>📱</span><span>🔌</span><span>📦</span></div>
-</div>
-<div class="stats" id="pubstats"></div>
-<p style="color:var(--text-mut); text-align:center; font-weight:500; font-size:13px;">Universidad Laica Eloy Alfaro de Manabí · Facultad Ciencias de la Vida y Tecnologías</p>
+<div class="hero"><div class="wrap hero-in"><div><span class="eyebrow">Sistema institucional · Campus Manta</span><h1>Portal Oficial UniLocate</h1>
+<p>Plataforma de rastreo y recuperación de objetos perdidos en el campus, con verificación de propiedad y entrega formal documentada.</p>
+<form class="hsearch" id="hform"><input id="hq" placeholder="Busca un objeto: calculadora, llaves, credencial…" aria-label="Buscar objeto"><button class="btn gold" type="submit"><i class="bi bi-search"></i>Buscar</button></form>
+<div class="row"><a class="btn ghost" href="#hallazgo"><i class="bi bi-plus-circle"></i>Reportar Hallazgo</a><a class="btn ghost" href="#perdido">Perdí algo</a></div></div>
+<div class="tiles" aria-hidden="true"><span><i class="bi bi-person-badge"></i></span><span><i class="bi bi-key"></i></span><span><i class="bi bi-bag"></i></span><span><i class="bi bi-box2"></i></span><span><i class="bi bi-cup-straw"></i></span><span><i class="bi bi-phone"></i></span><span><i class="bi bi-plug"></i></span><span><i class="bi bi-box-seam"></i></span></div></div></div>
+<div class="wrap"><div class="stats" id="pubstats"></div>
+<div class="sech"><h2>¿Cómo funciona?</h2></div>
+<div class="steps"><div class="step"><span class="n">01</span><div class="sico"><i class="bi bi-pencil-square"></i></div><b>Reporta</b><p>Quien encuentra un objeto lo registra y lo deja en el Punto Seguro.</p></div><div class="step"><span class="n">02</span><div class="sico"><i class="bi bi-search"></i></div><b>Busca</b><p>El propietario lo localiza en el catálogo con filtros.</p></div><div class="step"><span class="n">03</span><div class="sico"><i class="bi bi-shield-check"></i></div><b>Verifica</b><p>Describe detalles que solo el dueño conoce para validar el reclamo.</p></div><div class="step"><span class="n">04</span><div class="sico"><i class="bi bi-pen"></i></div><b>Retira</b><p>Custodia valida y entrega con registro fotográfico y firma.</p></div></div>
+<div class="sech"><h2>Últimos hallazgos</h2><a class="btn alt sm" href="#catalogo">Ver todo el catálogo</a></div><div class="grid" id="recent" style="margin-top:0"></div></div>
 </section>
 
-<section class="view" id="v-catalogo">
-<h2>Catálogo de Objetos Encontrados</h2>
-<div class="filters">
+<section class="view" id="v-catalogo"><div class="band"><div class="wrap"><div class="crumb">Inicio / <b>Catálogo</b></div><h1>Catálogo de Objetos Encontrados</h1><p>Filtra por categoría, facultad, carrera, bloque, estado o fecha para localizar tu objeto.</p></div></div>
+<div class="wrap sec"><div class="panel"><div class="filters">
 <div><label for="q">Búsqueda rápida</label><input id="q" type="search" placeholder="Ej. calculadora..."></div>
-<div><label for="fc">Categoría</label><select id="fc"></select></div>
-<div><label for="ff">Facultad</label><select id="ff"></select></div>
-<div><label for="fk">Carrera</label><select id="fk"></select></div>
-<div><label for="fb">Bloque</label><select id="fb"></select></div>
-<div><label for="fe">Estado</label><select id="fe"></select></div>
-<div><label for="fd">Desde la fecha</label><input id="fd" type="date"></div>
-</div>
-<div class="grid" id="grid"></div>
-<p id="empty" hidden style="text-align:center; padding:30px; color:var(--text-mut);">No hay objetos registrados con esos filtros.</p>
-<div class="pager"><button class="btn alt sm" id="pp">Anterior</button><span id="pn" style="font-weight:600; font-size:13px;"></span><button class="btn alt sm" id="pnx">Siguiente</button></div>
-</section>
+<div><label for="fc">Categoría</label><select id="fc"></select></div><div><label for="ff">Facultad</label><select id="ff"></select></div>
+<div><label for="fk">Carrera</label><select id="fk"></select></div><div><label for="fb">Bloque</label><select id="fb"></select></div>
+<div><label for="fe">Estado</label><select id="fe"></select></div><div><label for="fd">Desde la fecha</label><input id="fd" type="date"></div></div></div>
+<div class="grid" id="grid"></div><p id="empty" class="empty" hidden>No hay objetos registrados con esos filtros.</p>
+<div class="pager"><button class="btn alt sm" id="pp">‹ Anterior</button><span id="pn"></span><button class="btn alt sm" id="pnx">Siguiente ›</button></div></div></section>
 
-<section class="view" id="v-hallazgo">
-<h2 style="text-align:center; margin-bottom:20px;">Reportar Objeto Encontrado</h2>
-<form id="f-found" novalidate>
-<div><label for="a1">Nombre del objeto</label><input id="a1" name="n" required minlength="3"><div class="err"></div></div>
-<div><label for="a2">Categoría</label><select id="a2" name="c" required></select><div class="err"></div></div>
-<div class="full"><label for="a3">Descripción detallada</label><textarea id="a3" name="d" rows="3" required minlength="10" placeholder="Describa color, marca o detalles particulares..."></textarea><div class="err"></div></div>
+<section class="view" id="v-hallazgo"><div class="band"><div class="wrap"><div class="crumb">Inicio / <b>Reportar Hallazgo</b></div><h1>Reportar Objeto Encontrado</h1><p>Registra el objeto y entrégalo en el Punto Seguro. Todos los campos son obligatorios, salvo la fotografía.</p></div></div>
+<div class="wrap sec"><div class="panel" style="max-width:900px;margin:auto"><form class="fm" id="f-found" novalidate>
+<div><label for="a1">Nombre del objeto</label><input id="a1" required minlength="3"><div class="err"></div></div>
+<div><label for="a2">Categoría</label><select id="a2" required></select><div class="err"></div></div>
+<div class="full"><label for="a3">Descripción detallada</label><textarea id="a3" rows="3" required minlength="10" placeholder="Describa color, marca o detalles particulares..."></textarea><div class="err"></div></div>
 <div><label for="a4">Fotografía del objeto</label><input id="a4" type="file" accept="image/*"></div>
-<div><label for="a5">Fecha de hallazgo</label><input id="a5" type="date" name="f" required><div class="err"></div></div>
-<div><label for="a6">Facultad</label><select id="a6" name="fa" required></select><div class="err"></div></div>
-<div><label for="a7">Carrera</label><select id="a7" name="ca" required></select><div class="err"></div></div>
-<div><label for="a8">Bloque ULEAM</label><input id="a8" name="b" required placeholder="Ej. Bloque B-02"><div class="err"></div></div>
-<div><label for="a9">Aula o Espacio físico</label><input id="a9" name="au" required placeholder="Ej. Sala 204"><div class="err"></div></div>
-<div><label for="a10">Nombre de quien encontró</label><input id="a10" name="p" required><div class="err"></div></div>
-<div><label for="a11">Correo institucional</label><input id="a11" type="email" name="e" required pattern=".+@live\.uleam\.edu\.ec" placeholder="usuario@live.uleam.edu.ec"><div class="err"></div></div>
-<div><label for="a12">Teléfono de contacto</label><input id="a12" type="tel" name="t" required pattern="0?9[0-9]{8}" placeholder="0991234567"><div class="err"></div></div>
-<div class="full"><button class="btn" type="submit">Publicar Hallazgo Oficial</button></div>
-</form>
-</section>
+<div><label for="a5">Fecha de hallazgo</label><input id="a5" type="date" required><div class="err"></div></div>
+<div><label for="a6">Facultad</label><select id="a6" required></select><div class="err"></div></div>
+<div><label for="a7">Carrera</label><select id="a7" required></select><div class="err"></div></div>
+<div><label for="a8">Bloque ULEAM</label><select id="a8" required></select><div class="err"></div></div>
+<div><label for="a9">Aula o espacio físico</label><input id="a9" required placeholder="Ej. Sala 204"><div class="err"></div></div>
+<div><label for="a10">Nombre de quien encontró</label><input id="a10" required><div class="err"></div></div>
+<div><label for="a11">Correo institucional</label><input id="a11" type="email" required pattern=".+@(live\.)?uleam\.edu\.ec" placeholder="usuario@live.uleam.edu.ec"><div class="err"></div></div>
+<div><label for="a12">Teléfono de contacto</label><input id="a12" type="tel" required pattern="0?9[0-9]{8}" placeholder="0991234567"><div class="err"></div></div>
+<div class="full"><label for="a13">¿Dónde dejó el objeto?</label><select id="a13" required></select></div>
+<div class="full"><button class="btn block" type="submit" style="padding:14px">Publicar Hallazgo Oficial</button></div></form></div></div></section>
 
-<section class="view" id="v-perdido">
-<h2 style="text-align:center; margin-bottom:20px;">Reportar Objeto Perdido</h2>
-<form id="f-lost" novalidate style="max-width:840px; margin:0 auto;">
+<section class="view" id="v-perdido"><div class="band"><div class="wrap"><div class="crumb">Inicio / <b>Perdí Algo</b></div><h1>Reportar Objeto Perdido</h1><p>Registra tu pérdida y el sistema buscará coincidencias entre los objetos encontrados.</p></div></div>
+<div class="wrap sec"><div class="panel" style="max-width:900px;margin:0 auto 20px"><form class="fm" id="f-lost" novalidate>
 <div><label for="l1">Nombre del estudiante</label><input id="l1" required><div class="err"></div></div>
-<div><label for="l2">Correo institucional</label><input id="l2" type="email" required pattern=".+@live\.uleam\.edu\.ec" placeholder="usuario@live.uleam.edu.ec"><div class="err"></div></div>
-<div><label for="l3">Facultad</label><select id="l3" required></select><div class="err"></div></div>
-<div><label for="l4">Carrera</label><select id="l4" required></select><div class="err"></div></div>
-<div><label for="l5">Objeto perdido</label><input id="l5" required><div class="err"></div></div>
-<div><label for="l6">Fecha aproximada</label><input id="l6" type="date" required><div class="err"></div></div>
+<div><label for="l2">Correo institucional</label><input id="l2" type="email" required pattern=".+@(live\.)?uleam\.edu\.ec" placeholder="usuario@live.uleam.edu.ec"><div class="err"></div></div>
+<div><label for="l3">Facultad</label><select id="l3" required></select><div class="err"></div></div><div><label for="l4">Carrera</label><select id="l4" required></select><div class="err"></div></div>
+<div><label for="l5">Objeto perdido</label><input id="l5" required><div class="err"></div></div><div><label for="l10">Categoría</label><select id="l10"></select></div>
+<div><label for="l6">Fecha aproximada</label><input id="l6" type="date" required><div class="err"></div></div><div><label for="l8">Lugar aproximado</label><input id="l8" required placeholder="Ej. Cerca de la cafetería o B-08"><div class="err"></div></div>
 <div class="full"><label for="l7">Descripción detallada</label><textarea id="l7" rows="3" required minlength="10"></textarea><div class="err"></div></div>
-<div><label for="l8">Lugar aproximado</label><input id="l8" required placeholder="Ej. Cerca de la cafetería o B-08"><div class="err"></div></div>
-<div><label for="l9">Imagen de referencia (opcional)</label><input id="l9" type="file" accept="image/*"></div>
-<div class="full"><button class="btn" type="submit">Enviar Reporte de Pérdida</button></div>
-</form>
-</section>
+<div class="full"><label for="l9">Imagen de referencia (opcional)</label><input id="l9" type="file" accept="image/*"></div>
+<div class="full"><button class="btn block" type="submit" style="padding:14px">Enviar Reporte de Pérdida</button></div></form></div>
+<div id="match" style="max-width:900px;margin:auto"></div>
+<div class="panel" style="max-width:900px;margin:20px auto 0"><h2><i class="bi bi-clipboard-check"></i> Mis reclamos</h2><div id="mine"><p class="empty" style="margin:0">Cargando…</p></div></div></div></section>
 
-<section class="view" id="v-punto">
-<h2>Mapa Institucional del Campus Manta & Facultades</h2>
-<div class="panel">
-<p style="margin-bottom:12px; color:var(--text-mut);">Croquis oficial y distribución general de bloques, áreas académicas y el <strong>Punto Seguro</strong> de entrega:</p>
-<div class="map-container">
-<img src="img/mapa-uleam.jpg" alt="Mapa del Campus ULEAM Manta">
-</div>
-</div>
+<section class="view" id="v-punto"><div class="band"><div class="wrap"><div class="crumb">Inicio / <b>Mapa &amp; Facultades</b></div><h1>Mapa Institucional del Campus Manta &amp; Facultades</h1></div></div>
+<div class="wrap sec"><div class="panel"><p style="margin-bottom:12px;color:var(--text-mut)">Croquis oficial y distribución general de bloques, áreas académicas y el <strong>Punto Seguro</strong> de entrega:</p>
+<div class="map-container"><img src="img/mapa-uleam.jpg" alt="Mapa del Campus ULEAM Manta"></div></div>
+<div class="sech"><h2>Catálogo Académico Oficial</h2></div><div class="fac-list" id="faclist"></div></div></section>
 
-<h2 style="margin-top:30px;">Catálogo Académico Oficial</h2>
-<div class="fac-list">
-<div class="fac-card">
-<h3>Facultad Ciencias de la Salud</h3>
-<ul>
-<li>Enfermería</li><li>Fisioterapia</li><li>Laboratorio Clínico</li><li>Medicina</li><li>Odontología</li><li>Obstetricia</li><li>Nutrición y Dietética</li><li>Imagenología</li>
-</ul>
-</div>
-<div class="fac-card">
-<h3>Facultad Ciencias Administrativas, Contables y Comercio</h3>
-<ul>
-<li>Administración de Empresas</li><li>Auditoría y Control de Gestión</li><li>Comercio Exterior</li><li>Contabilidad y Auditoría</li><li>Gestión de Talento Humano</li><li>Finanzas</li><li>Mercadotecnia o Marketing</li>
-</ul>
-</div>
-<div class="fac-card">
-<h3>Facultad de Educación, Turismo y Humanidades</h3>
-<ul>
-<li>Educación Básica</li><li>Educación Inicial</li><li>Educación Inclusiva</li><li>Entrenamiento Deportivo</li><li>Gestión Hotelera Internacional</li><li>Pedagogía de la Lengua y la Literatura</li><li>Pedagogía de los Idiomas Nacionales y Extranjeros</li><li>Pedagogía de la Actividad Física y el Deporte</li><li>Psicología Educativa</li><li>Turismo Sostenible</li>
-</ul>
-</div>
-<div class="fac-card">
-<h3>Facultad Ciencias de la Vida y Tecnologías</h3>
-<ul>
-<li>Ingeniería en Tecnologías de la Información</li><li>Ingeniería de Sistemas</li><li>Agroindustria</li><li>Ingeniería Ambiental</li><li>Agronomía</li><li>Bioquímica y Farmacia</li>
-</ul>
-</div>
-<div class="fac-card">
-<h3>Facultad Ingeniería, Industria y Arquitectura</h3>
-<ul>
-<li>Alimentos</li><li>Arquitectura</li><li>Electricidad</li><li>Ingeniería Civil</li><li>Ingeniería Industrial</li><li>Ingeniería Marítima</li>
-</ul>
-</div>
-<div class="fac-card">
-<h3>Facultad de Ciencias Sociales, Derecho y Bienestar</h3>
-<ul>
-<li>Comunicación</li><li>Ciencias Políticas y Relaciones Internacionales</li><li>Criminología y Ciencias Forenses</li><li>Derecho</li><li>Economía</li><li>Trabajo Social</li>
-</ul>
-</div>
-<div class="fac-card">
-<h3>Facultad de Artes, Humanidades y Patrimonio</h3>
-<ul>
-<li>Arqueología</li><li>Artes Escénicas</li><li>Artes Plásticas</li><li>Diseño Textil e Indumentaria</li><li>Sociología</li>
-</ul>
-</div>
-<div class="fac-card">
-<h3>Unidad de Formación Técnica y Tecnológica</h3>
-<ul>
-<li>Gastronomía</li><li>Comunicación para Televisión, Relaciones Públicas y Protocolo</li>
-</ul>
-</div>
-</div>
-</section>
-
-<section class="view" id="v-admin">
-<div id="login" class="panel" style="max-width:380px; margin:30px auto;">
-<h2>Panel Administrativo</h2>
-<p style="color:var(--text-mut); font-size:13px; margin-bottom:14px;">Credenciales de gestión interna.</p>
-<label for="u">Usuario</label><input id="u" autocomplete="username">
-<label for="pw" style="margin-top:10px">Contraseña</label><input id="pw" type="password" autocomplete="current-password">
-<div class="err" id="lerr"></div>
-<button class="btn" id="go" style="margin-top:14px;">Acceder al Sistema</button>
-</div>
-<div id="dash" hidden>
-<h2>Gestión de Reclamos y Objetos</h2>
-<div class="stats" id="astats"></div>
-<div class="panel scroll"><b>Reclamos Pendientes de Verificación</b>
-<table><thead><tr><th>Objeto</th><th>Solicitante</th><th>Acción</th></tr></thead><tbody id="claims"></tbody></table></div>
-</div>
-</section>
+<section class="view" id="v-admin"><div class="band"><div class="wrap"><div class="crumb">Inicio / <b>Administración</b></div><h1>Panel Administrativo</h1><p>Acceso restringido al personal de custodia.</p></div></div>
+<div class="wrap sec">
+<div id="login" class="panel" style="max-width:520px;margin:10px auto;text-align:center"><div class="sico" style="margin:0 auto 12px"><i class="bi bi-shield-lock"></i></div><h2>Acceso restringido</h2><p style="color:var(--text-mut)">Esta sección es exclusiva del personal de custodia. Cierra sesión e ingresa con tu correo <b>@uleam.edu.ec</b> autorizado.</p></div>
+<div id="dash" class="hide"><div class="row sp"><h2 style="margin:0">Gestión de Reclamos y Objetos</h2><div class="row"><button class="btn alt sm" id="csv"><i class="bi bi-download"></i>Exportar CSV</button></div></div>
+<div class="stats flat" id="astats" style="margin-top:18px"></div>
+<div class="tabs" id="tabs"><button class="btn sm" data-t="rec">Reclamos</button><button class="btn alt sm" data-t="obj">Objetos</button><button class="btn alt sm" data-t="per">Reportes de pérdida</button></div><div id="alist"></div></div></div></section>
 </main>
 
+<footer><div class="wrap fgrid"><div><b>UniLocate · ULEAM</b><p>Plataforma institucional para el reporte, búsqueda y recuperación de objetos perdidos en el campus Manta, con verificación de propiedad y entrega documentada.</p></div>
+<div><b>Navegación</b><a href="#catalogo">Catálogo</a><a href="#hallazgo">Reportar hallazgo</a><a href="#perdido">Perdí algo</a><a href="#punto">Mapa del campus</a></div>
+<div><b>Punto Seguro</b><p>Oficina de Custodia ULEAM<br>Lunes a viernes, 08:00 – 17:00<br>Presentar cédula o carné para el retiro.</p></div></div>
+<div class="legal">Proyecto académico · Universidad Laica Eloy Alfaro de Manabí · Facultad Ciencias de la Vida y Tecnologías · <span id="yr"></span></div></footer>
+
+<div class="modal" id="mC"><div class="mb"><h2 id="ct"></h2><p id="ci" style="color:var(--text-mut);margin-bottom:10px"></p><form class="fm" id="f-claim" novalidate>
+<div><label for="c1">Nombre completo</label><input id="c1" required><div class="err"></div></div><div><label for="c2">Correo institucional</label><input id="c2" type="email" required pattern=".+@(live\.)?uleam\.edu\.ec"><div class="err"></div></div>
+<div><label for="c3">Cédula</label><input id="c3" required pattern="[0-9]{10}" placeholder="10 dígitos"><div class="err"></div></div><div><label for="c4">Teléfono</label><input id="c4" required pattern="0?9[0-9]{8}"><div class="err"></div></div>
+<div class="full"><label for="c5">Detalles de verificación (marcas, rayones, contenido, fondo de pantalla…)</label><textarea id="c5" rows="4" required minlength="20"></textarea><div class="err"></div></div>
+<div class="full"><label style="text-transform:none;letter-spacing:0;font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" id="c6" required style="width:auto"> Declaro bajo mi responsabilidad que el objeto me pertenece.</label><div class="err"></div></div>
+<div class="full row"><button class="btn" type="submit">Enviar reclamo</button><button class="btn alt" type="button" data-x>Cancelar</button></div></form></div></div>
+<div class="modal" id="mD"><div class="mb"><h2>Entrega formal</h2><p id="di" style="color:var(--text-mut)"></p><label style="margin-top:12px">Foto de evidencia</label><input type="file" id="df" accept="image/*"><label style="margin-top:12px">Firma del receptor</label><canvas id="sg"></canvas>
+<div class="row" style="margin-top:14px"><button class="btn alt sm" id="sc">Borrar firma</button><button class="btn ok" id="dok">Confirmar entrega</button><button class="btn alt" data-x>Cancelar</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- LÓGICA DE FIREBASE Y CONEXIÓN -->
 <script type="module">
-import { db } from "./firebase-config.js";
-import { collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { db, auth } from "./firebase-config.js";
+import { collection, addDoc, getDocs, updateDoc, doc, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { signInWithEmailAndPassword, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
+/* ===== CONFIGURACIÓN ===== */
+const COL={obj:"objetosPerdidos",rec:"reclamos",per:"objetosBuscados"}; // objetosPerdidos = tu colección actual
+const ADMINS=[];                 // correos autorizados como admin; vacío = cualquier cuenta de personal creada en Firebase Auth
+const ALLOW_DEMO_ADMIN=true;     // acceso de respaldo admin@uleam.edu.ec / unilocate (ponlo en false antes de producción)
 const FAC={
 "Facultad Ciencias de la Salud":["Enfermería","Fisioterapia","Laboratorio Clínico","Medicina","Odontología","Obstetricia","Nutrición y Dietética","Imagenología"],
 "Facultad Ciencias Administrativas, Contables y Comercio":["Administración de Empresas","Auditoría y Control de Gestión","Comercio Exterior","Contabilidad y Auditoría","Gestión de Talento Humano","Finanzas","Mercadotecnia o Marketing"],
@@ -295,156 +203,153 @@ const FAC={
 "Facultad de Ciencias Sociales, Derecho y Bienestar":["Comunicación","Ciencias Políticas y Relaciones Internacionales","Criminología y Ciencias Forenses","Derecho","Economía","Trabajo Social"],
 "Facultad de Artes, Humanidades y Patrimonio":["Arqueología","Artes Escénicas","Artes Plásticas","Diseño Textil e Indumentaria","Sociología"],
 "Unidad de Formación Técnica y Tecnológica":["Gastronomía","Comunicación para Televisión, Relaciones Públicas y Protocolo"]};
-
-const CAT={"Credencial":"🪪","Llaves":"🔑","Mochila":"🎒","Suéter":"🧥","Termo":"🧴","Celular":"📱","Cargador":"🔌","Pendrive":"💾","Libro":"📚","Calculadora":"🧮","Audífonos":"🎧","Otro":"📦"};
+const CAT={"Credencial":"person-badge","Llaves":"key","Mochila":"bag","Suéter":"box2","Termo":"cup-straw","Celular":"phone","Cargador":"plug","Pendrive":"usb-symbol","Libro":"book","Calculadora":"calculator","Audífonos":"headphones","Otro":"box-seam"};
 const EST=["Disponible","En proceso de reclamo","Entregado"];
 const BL=["Bloque B-02","Bloque B-05","Bloque B-07","Bloque B-08","Bloque B-09","Bloque B-13","Bloque B-14","Bloque B-16","Bloque B-17"];
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(m){const d=document.createElement("div");d.textContent=m;$("#toast").append(d);setTimeout(()=>d.remove(),3200)}
+const SPOTS=["Punto Seguro – Oficina de Custodia","Biblioteca – Mostrador","Guardianía principal"];
 
-let items=[]; 
-let page=1,PER=6;
-
-async function cargarObjetosDeFirebase() {
-    try {
-        const querySnapshot = await getDocs(collection(db, "objetosPerdidos"));
-        items = [];
-        querySnapshot.forEach((doc) => {
-            const data = doc.data();
-            items.push({
-                id: doc.id,
-                nombre: data.nombre,
-                cat: data.cat,
-                fecha: data.fecha,
-                fac: data.fac,
-                car: data.car,
-                bl: data.bl,
-                aula: data.aula,
-                est: data.est || "Disponible",
-                imagen: data.imagen || "" 
-            });
-        });
-        draw();
-    } catch (error) {
-        console.error("Error al cargar de Firestore:", error);
-    }
-}
-
+/* ===== UTILIDADES ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bi=n=>`<i class="bi bi-${n}"></i>`;
+function toast(m){const d=document.createElement("div");d.textContent=m;$("#toast").append(d);setTimeout(()=>d.remove(),3600)}
+const slug=s=>({"Disponible":"","En proceso de reclamo":"t-proceso","Entregado":"t-entregado","Pendiente":"t-pendiente","Aprobado":"t-aprobado","Rechazado":"t-rechazado","Buscando":"t-buscando"}[s]||"");
+const img64=(f,max=800)=>new Promise(r=>{if(!f)return r("");const im=new Image,fr=new FileReader;fr.onload=()=>im.src=fr.result;im.onload=()=>{const s=Math.min(1,max/im.width),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.72))};fr.readAsDataURL(f)});
+function valid(form){let ok=true,first;form.querySelectorAll("input,select,textarea").forEach(el=>{const e=el.closest("div").querySelector(".err");if(!e)return;e.textContent="";if(!el.checkValidity()){ok=false;e.textContent=el.validity.valueMissing?"Campo obligatorio":el.validity.patternMismatch?(el.type=="email"?"Usa tu correo institucional ULEAM":"Formato no válido"):el.validity.tooShort?`Mínimo ${el.minLength} caracteres`:"Valor no válido";first=first||el}});if(first)first.focus();return ok}
 function opts(el,list,first){el.innerHTML=(first?`<option value="">${first}</option>`:"")+list.map(x=>`<option>${esc(x)}</option>`).join("")}
-function dep(fs,cs,first){opts(fs,fk,first);const u=()=>opts(cs,FAC[fs.value]||[],first?"Todas las carreras":"");fs.onchange=u;u()}
 const fk=Object.keys(FAC),ck=Object.keys(CAT);
+function dep(fs,cs,first){opts(fs,fk,first);const u=()=>opts(cs,FAC[fs.value]||[],first?"Todas las carreras":"");fs.onchange=u;u()}
 
-dep($("#a6"),$("#a7"));
-dep($("#l3"),$("#l4"));
+/* ===== DATOS (Firestore) ===== */
+let items=[],claims=[],lost=[],me=null,page=1;const PER=6;
+async function cargarObjetosDeFirebase(){
+  try{const s=await getDocs(collection(db,COL.obj));items=s.docs.map(d=>{const x=d.data();return{id:d.id,nombre:x.nombre,cat:x.cat,fecha:x.fecha,fac:x.fac,car:x.car,bl:x.bl,aula:x.aula,est:x.est||EST[0],imagen:x.imagen||"",desc:x.descripcion||"",punto:x.punto||SPOTS[0],finder:x.encontradoPor||"",correo:x.correo||"",tel:x.telefono||"",creado:x.creado||0}}).sort((a,b)=>(b.creado||0)-(a.creado||0)||(b.fecha||"").localeCompare(a.fecha||""));}
+  catch(e){console.error("Error al cargar de Firestore:",e);toast("No se pudo cargar el catálogo. Revisa tu conexión o las reglas de Firestore.")}
+  draw();
+}
+async function cargarAdmin(){if(!me||me.role!="admin")return;
+  try{claims=(await getDocs(collection(db,COL.rec))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.creado||0)-(a.creado||0));
+      lost=(await getDocs(collection(db,COL.per))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.creado||0)-(a.creado||0))}
+  catch(e){console.error(e);toast("No se pudieron leer reclamos (revisa reglas de Firestore y tu sesión).")}
+  renderAdmin()}
+async function cargarMios(){if(!me||me.role!="estudiante")return;
+  try{const s=await getDocs(query(collection(db,COL.rec),where("correo","==",me.email)));const l=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.creado||0)-(a.creado||0));
+  $("#mine").innerHTML=l.length?l.map(c=>`<div class="panel" style="margin-bottom:10px;padding:14px"><div class="row sp"><b>${esc(c.objetoNombre)}</b><span class="tag ${slug(c.estado)}">${esc(c.estado)}</span></div><p style="color:var(--text-mut);font-size:13.5px;margin-top:6px">${c.estado=="Aprobado"?"Aprobado. Retira tu objeto en custodia presentando tu cédula.":c.estado=="Rechazado"?"Rechazado: "+esc(c.nota||"no se pudo verificar la propiedad."):c.estado=="Entregado"?"Objeto entregado.":"En revisión por el personal de custodia."}</p></div>`).join(""):`<p class="empty" style="margin:0">Aún no tienes reclamos registrados.</p>`}
+  catch(e){$("#mine").innerHTML=`<p class="empty" style="margin:0">No se pudieron cargar tus reclamos.</p>`}}
 
-opts($("#a2"),ck);
-opts($("#fc"),ck,"Todas las categorías");
-opts($("#fb"),BL,"Todos los bloques");
-opts($("#fe"),EST,"Todos los estados");
-opts($("#ff"),fk,"Todas las facultades");
-
-// CORRECCIÓN: Se cambió $("#ff.value") por $("#ff").value
-$("#ff").onchange=()=>{opts($("#fk"),FAC[$("#ff").value]||[],"Todas las carreras");page=1;draw()};
-opts($("#fk"),[],"Todas las carreras");
-
+/* ===== CATÁLOGO ===== */
+function card(o){const can=o.est===EST[0];return `<article class="card">${o.imagen?`<img src="${o.imagen}" alt="Foto del objeto" loading="lazy">`:`<div class="ph" aria-hidden="true">${bi(CAT[o.cat]||"box-seam")}</div>`}<div class="b"><span class="tag ${slug(o.est)}">${esc(o.est)}</span><h3>${esc(o.nombre)}</h3><small>${bi("tag")} ${esc(o.cat)} · ${esc(o.fecha)}</small><small>${bi("mortarboard")} ${esc(o.car||o.fac||"")}</small><small>${bi("geo-alt")} ${esc(o.bl)}, ${esc(o.aula)}</small><div style="margin-top:auto;padding-top:10px"><button class="btn sm block" data-c="${o.id}" ${can?"":"disabled"}>${can?"Es mío, reclamar":"No disponible"}</button></div></div></article>`}
 function filtered(){const q=$("#q").value.trim().toLowerCase();
-return items.filter(o=>(!q||(o.nombre+o.cat+o.fac+o.car+o.aula).toLowerCase().includes(q))
-&&(!$("#fc").value||o.cat===$("#fc").value)&&(!$("#ff").value||o.fac===$("#ff").value)&&(!$("#fk").value||o.car===$("#fk").value)
-&&(!$("#fb").value||o.bl===$("#fb").value)&&(!$("#fe").value||o.est===$("#fe").value)&&(!$("#fd").value||o.fecha>=$("#fd").value))}
-
-function draw(){
-    const l=filtered(),pages=Math.max(1,Math.ceil(l.length/PER));
-    page=Math.min(page,pages);
-    const cur=l.slice((page-1)*PER,page*PER);
-    
-    $("#grid").innerHTML=cur.map(o=>`
-        <article class="card">
-            ${o.imagen ? `<img src="${o.imagen}" alt="Foto del objeto">` : `<div class="ph" aria-hidden="true">${CAT[o.cat]||'📦'}</div>`}
-            <div class="b">
-                <span class="tag">${esc(o.est)}</span>
-                <h3>${esc(o.nombre)}</h3>
-                <small><i class="bi bi-tag"></i> ${esc(o.cat)} · ${esc(o.fecha)}</small>
-                <small><i class="bi bi-building"></i> ${esc(o.fac)}</small>
-                <small><i class="bi bi-geo-alt"></i> ${esc(o.bl)}, ${esc(o.aula)}</small>
-            </div>
-        </article>
-    `).join("");
-    
-    $("#empty").hidden=l.length>0;
-    $("#pn").textContent=`Página ${page} de ${pages}`;
-    $("#pp").disabled=page<=1;$("#pnx").disabled=page>=pages;stats();
-}
-
-["#q","#fc","#fb","#fe","#fd"].forEach(s=>$(s).addEventListener("input",()=>{page=1;draw()}));
+return items.filter(o=>(!q||(o.nombre+o.cat+o.fac+o.car+o.aula+o.desc).toLowerCase().includes(q))&&(!$("#fc").value||o.cat===$("#fc").value)&&(!$("#ff").value||o.fac===$("#ff").value)&&(!$("#fk").value||o.car===$("#fk").value)&&(!$("#fb").value||o.bl===$("#fb").value)&&(!$("#fe").value||o.est===$("#fe").value)&&(!$("#fd").value||o.fecha>=$("#fd").value))}
+function draw(){const l=filtered(),pages=Math.max(1,Math.ceil(l.length/PER));page=Math.min(page,pages);
+  $("#grid").innerHTML=l.slice((page-1)*PER,page*PER).map(card).join("");$("#empty").hidden=l.length>0;
+  $("#pn").textContent=`Página ${page} de ${pages}`;$("#pp").disabled=page<=1;$("#pnx").disabled=page>=pages;
+  $("#recent").innerHTML=items.filter(o=>o.est!==EST[2]).slice(0,4).map(card).join("")||`<p class="empty" style="grid-column:1/-1;margin:0">Aún no hay hallazgos registrados.</p>`;
+  $$("[data-c]").forEach(b=>b.onclick=()=>openClaim(b.dataset.c));stats()}
+function stats(){const n=items.length,en=items.filter(o=>o.est===EST[2]).length;
+  $("#pubstats").innerHTML=`<div class="stat"><div class="sico">${bi("archive")}</div><div><b>${n}</b><small>Objetos registrados</small></div></div><div class="stat"><div class="sico">${bi("check2-circle")}</div><div><b>${en}</b><small>Objetos entregados</small></div></div><div class="stat"><div class="sico">${bi("shield-check")}</div><div><b>${n-en}</b><small>En Punto Seguro</small></div></div>`}
+["#q","#fc","#fk","#fb","#fe","#fd"].forEach(s=>$(s).addEventListener("input",()=>{page=1;draw()}));
+$("#ff").onchange=()=>{opts($("#fk"),FAC[$("#ff").value]||[],"Todas las carreras");page=1;draw()};
 $("#pp").onclick=()=>{page--;draw()};$("#pnx").onclick=()=>{page++;draw()};
+$("#hform").onsubmit=e=>{e.preventDefault();$("#q").value=$("#hq").value;page=1;location.hash="#catalogo";draw()};
 
-$("#f-found").onsubmit=async (e)=>{
-    e.preventDefault();
-    const f=e.target;
-    
-    const emailVal = $("#a11").value.trim().toLowerCase();
-    if(!emailVal.endsWith("@live.uleam.edu.ec")){
-        toast("Error: El correo debe ser institucional (@live.uleam.edu.ec)");
-        return;
-    }
+/* ===== RECLAMO ===== */
+let cur;
+function openClaim(id){cur=items.find(i=>i.id==id);if(!cur)return;$("#ct").textContent="Reclamar: "+cur.nombre;$("#ci").textContent=`Retiro en: ${cur.punto}. ${cur.bl}.`;$("#f-claim").reset();$$("#f-claim .err").forEach(e=>e.textContent="");if(me)$("#c2").value=me.email;$("#mC").classList.add("on")}
+$("#f-claim").onsubmit=async e=>{e.preventDefault();if(!valid(e.target))return;
+  try{await addDoc(collection(db,COL.rec),{objetoId:cur.id,objetoNombre:cur.nombre,nombre:$("#c1").value.trim(),correo:$("#c2").value.trim().toLowerCase(),cedula:$("#c3").value.trim(),telefono:$("#c4").value.trim(),detalles:$("#c5").value.trim(),estado:"Pendiente",creado:Date.now()});
+  await updateDoc(doc(db,COL.obj,cur.id),{est:EST[1]});$("#mC").classList.remove("on");toast("Reclamo enviado. Consulta su estado en «Perdí Algo».");await cargarObjetosDeFirebase();cargarMios()}
+  catch(err){console.error(err);toast("No se pudo enviar el reclamo.")}};
+$$("[data-x]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("on"));
 
-    const archivoInput = document.getElementById('a4').files[0];
+/* ===== REPORTAR HALLAZGO (misma colección y campos que tu versión) ===== */
+$("#f-found").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!valid(f))return;
+  try{const o={nombre:$("#a1").value.trim(),cat:$("#a2").value,fecha:$("#a5").value,fac:$("#a6").value,car:$("#a7").value,bl:$("#a8").value,aula:$("#a9").value.trim(),est:EST[0],imagen:await img64($("#a4").files[0]),
+    descripcion:$("#a3").value.trim(),encontradoPor:$("#a10").value.trim(),correo:$("#a11").value.trim().toLowerCase(),telefono:$("#a12").value.trim(),punto:$("#a13").value,creado:Date.now()};
+  await addDoc(collection(db,COL.obj),o);f.reset();dep($("#a6"),$("#a7"));if(me)$("#a11").value=me.email;await cargarObjetosDeFirebase();toast("¡Hallazgo publicado! Déjalo en: "+o.punto);location.hash="catalogo"}
+  catch(err){console.error("Error al guardar:",err);toast("Error al guardar en la base de datos.")}};
 
-    async function guardar(imagenBase64 = "") {
-        try {
-            const nuevoObjeto = {
-                nombre: $("#a1").value.trim(),
-                cat: $("#a2").value,
-                fecha: $("#a5").value,
-                fac: $("#a6").value,
-                car: $("#a7").value,
-                bl: $("#a8").value.trim(),
-                aula: $("#a9").value.trim(),
-                est: EST[0],
-                imagen: imagenBase64 
-            };
+/* ===== PERDÍ ALGO ===== */
+$("#f-lost").onsubmit=async e=>{e.preventDefault();const f=e.target;if(!valid(f))return;
+  const o={nombre:$("#l1").value.trim(),correo:$("#l2").value.trim().toLowerCase(),fac:$("#l3").value,car:$("#l4").value,objeto:$("#l5").value.trim(),cat:$("#l10").value,fecha:$("#l6").value,descripcion:$("#l7").value.trim(),lugar:$("#l8").value.trim(),estado:"Buscando",creado:Date.now()};
+  try{o.imagen=await img64($("#l9").files[0]);await addDoc(collection(db,COL.per),o)}catch(err){console.error(err);return toast("No se pudo registrar el reporte.")}
+  const w=o.objeto.toLowerCase().split(/\s+/).filter(x=>x.length>3),m=items.filter(i=>i.est===EST[0]&&(i.cat===o.cat||w.some(x=>(i.nombre+i.desc).toLowerCase().includes(x))));
+  $("#match").innerHTML=`<div class="panel"><h2>${m.length?"Posibles coincidencias":"Reporte registrado"}</h2><p style="color:var(--text-mut)">${m.length?"Revisa si alguno es tuyo:":"Aún no hay objetos similares. Revisa el catálogo con frecuencia."}</p><div class="grid">${m.map(card).join("")}</div></div>`;
+  $$("#match [data-c]").forEach(b=>b.onclick=()=>openClaim(b.dataset.c));f.reset();dep($("#l3"),$("#l4"));if(me)$("#l2").value=me.email;toast("Reporte registrado")};
 
-            await addDoc(collection(db, "objetosPerdidos"), nuevoObjeto);
+/* ===== ADMIN ===== */
+let tab="rec",dcl;
+$$("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;$$("#tabs button").forEach(x=>x.classList.toggle("alt",x!=b));renderAdmin()});
+function renderAdmin(){if(!me||me.role!="admin")return;const n=s=>claims.filter(c=>c.estado==s).length;
+  $("#astats").innerHTML=`<div class="stat"><div class="sico">${bi("hourglass-split")}</div><div><b>${n("Pendiente")}</b><small>Reclamos pendientes</small></div></div><div class="stat"><div class="sico">${bi("check2-circle")}</div><div><b>${n("Aprobado")}</b><small>Por entregar</small></div></div><div class="stat"><div class="sico">${bi("archive")}</div><div><b>${items.length}</b><small>Objetos registrados</small></div></div><div class="stat"><div class="sico">${bi("patch-check")}</div><div><b>${items.filter(o=>o.est===EST[2]).length}</b><small>Entregados</small></div></div>`;
+  let h="";
+  if(tab=="rec")h=claims.length?`<div class="panel scroll"><table class="tbl"><thead><tr><th>Objeto</th><th>Solicitante</th><th>Verificación</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${claims.map(c=>`<tr><td><b>${esc(c.objetoNombre)}</b></td><td>${esc(c.nombre)}<br><small style="color:var(--text-mut)">${esc(c.correo)}<br>CI ${esc(c.cedula)} · ${esc(c.telefono)}</small></td><td><div class="quote">“${esc(c.detalles)}”</div>${c.entrega?`<div class="row" style="margin-top:8px"><img src="${c.entrega.foto}" height="56" alt=""><img src="${c.entrega.firma}" height="56" style="background:#fff;border-radius:6px" alt=""></div>`:""}</td><td><span class="tag ${slug(c.estado)}">${esc(c.estado)}</span></td><td><div class="row">${c.estado=="Pendiente"?`<button class="btn ok sm" data-a="ap" data-id="${c.id}">Aprobar</button><button class="btn bad sm" data-a="rj" data-id="${c.id}">Rechazar</button>`:""}${c.estado=="Aprobado"?`<button class="btn sm" data-a="dl" data-id="${c.id}">Registrar entrega</button>`:""}${c.entrega?`<button class="btn alt sm" data-a="pr" data-id="${c.id}">${bi("printer")} Acta</button>`:""}</div></td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">No hay reclamos registrados.</p>`;
+  if(tab=="obj")h=`<div class="panel scroll"><table class="tbl"><thead><tr><th>Objeto</th><th>Ubicación</th><th>Reportó</th><th>Estado</th></tr></thead><tbody>${items.map(o=>`<tr><td><b>${esc(o.nombre)}</b><br><small style="color:var(--text-mut)">${esc(o.cat)} · ${esc(o.fecha)}</small></td><td>${esc(o.bl)}, ${esc(o.aula)}</td><td>${esc(o.finder||"—")}<br><small style="color:var(--text-mut)">${esc(o.correo)}</small></td><td><span class="tag ${slug(o.est)}">${esc(o.est)}</span></td></tr>`).join("")}</tbody></table></div>`;
+  if(tab=="per")h=lost.length?lost.map(l=>`<div class="panel" style="padding:16px"><div class="row sp"><b>${esc(l.objeto)}</b><span class="tag t-buscando">${esc(l.estado)}</span></div><p style="color:var(--text-mut);font-size:13.5px">${esc(l.nombre)} · ${esc(l.correo)} · ${esc(l.lugar)}</p><div class="quote">${esc(l.descripcion)}</div></div>`).join(""):`<p class="empty">No hay reportes de pérdida.</p>`;
+  $("#alist").innerHTML=h;$$("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a,b.dataset.id))}
+async function act(a,id){const c=claims.find(x=>x.id==id);if(!c)return;
+  try{if(a=="ap")await updateDoc(doc(db,COL.rec,id),{estado:"Aprobado"});
+  if(a=="rj"){const n=prompt("Motivo del rechazo:");if(n===null)return;await updateDoc(doc(db,COL.rec,id),{estado:"Rechazado",nota:n});await updateDoc(doc(db,COL.obj,c.objetoId),{est:EST[0]})}
+  if(a=="dl"){dcl=c;$("#di").textContent=`${c.objetoNombre} → ${c.nombre} (CI ${c.cedula})`;$("#df").value="";$("#mD").classList.add("on");setTimeout(clr,40);return}
+  if(a=="pr"){const w=open("","_blank");w.document.write(`<h2>Acta de entrega – UniLocate ULEAM</h2><p>Objeto: <b>${esc(c.objetoNombre)}</b><br>Recibe: ${esc(c.nombre)} (CI ${esc(c.cedula)})<br>Fecha: ${new Date(c.entrega.fecha).toLocaleString()}<br>Entregó: ${esc(c.entrega.por)}</p><img src="${c.entrega.foto}" height="200"> <img src="${c.entrega.firma}" height="120"><script>print()<\/script>`);return}
+  await cargarObjetosDeFirebase();await cargarAdmin()}catch(e){console.error(e);toast("No se pudo completar la acción (revisa permisos).")}}
+const cv=$("#sg"),cx=cv.getContext("2d");let dr=false,ink=false;
+function clr(){cv.width=cv.offsetWidth||460;cv.height=140;cx.lineWidth=2.2;cx.lineCap="round";cx.strokeStyle="#111";ink=false}$("#sc").onclick=clr;
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+cv.onpointerdown=e=>{dr=ink=true;cx.beginPath();cx.moveTo(...pt(e))};cv.onpointermove=e=>{if(dr){cx.lineTo(...pt(e));cx.stroke()}};cv.onpointerup=cv.onpointerleave=()=>dr=false;
+$("#dok").onclick=async()=>{if(!ink)return toast("Falta la firma");const f=$("#df").files[0];if(!f)return toast("Falta la foto de evidencia");
+  try{await updateDoc(doc(db,COL.rec,dcl.id),{estado:"Entregado",entrega:{foto:await img64(f,600),firma:cv.toDataURL("image/png"),fecha:Date.now(),por:me.email}});await updateDoc(doc(db,COL.obj,dcl.objetoId),{est:EST[2]});
+  $("#mD").classList.remove("on");toast("Entrega registrada");await cargarObjetosDeFirebase();cargarAdmin()}catch(e){console.error(e);toast("No se pudo registrar la entrega.")}};
+$("#csv").onclick=()=>{const r=[["Objeto","Categoría","Fecha","Facultad","Carrera","Bloque","Aula","Estado"],...items.map(i=>[i.nombre,i.cat,i.fecha,i.fac,i.car,i.bl,i.aula,i.est])];
+  const u=URL.createObjectURL(new Blob(["\ufeff"+r.map(x=>x.map(v=>`"${String(v||"").replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv"}));Object.assign(document.createElement("a"),{href:u,download:"unilocate-hallazgos.csv"}).click()};
 
-            f.reset();
-            dep($("#a6"),$("#a7"));
-            await cargarObjetosDeFirebase(); 
-            toast("¡Hallazgo publicado correctamente!");
-            location.hash="catalogo";
-        } catch (error) {
-            console.error("Error al guardar: ", error);
-            toast("Error al guardar en la base de datos.");
-        }
-    }
+/* ===== ACCESO INSTITUCIONAL ===== */
+const STU=/^[^@\s]+@live\.uleam\.edu\.ec$/i,STF=/^[^@\s]+@uleam\.edu\.ec$/i;
+const allowed=e=>!ADMINS.length||ADMINS.includes(String(e).toLowerCase());
+const save=()=>{try{me&&me.role=="estudiante"?sessionStorage.setItem("me",JSON.stringify(me)):sessionStorage.removeItem("me")}catch(e){}};
+try{me=JSON.parse(sessionStorage.getItem("me"))}catch(e){}
+async function session(){const adm=!!(me&&me.role=="admin"),stu=!!(me&&me.role=="estudiante");
+  $("#gate").classList.toggle("hide",!!me);document.body.style.overflow=me?"":"hidden";$("#uchip").classList.toggle("hide",!me);
+  if(me){$("#uem").textContent=me.email;$("#urole").textContent=adm?"Administrador":"Estudiante";$("#urole").className="tag "+(adm?"t-aprobado":"")}
+  $("#navadm").classList.toggle("hide",!adm);$("#login").classList.toggle("hide",adm);$("#dash").classList.toggle("hide",!adm);
+  ["#a11","#l2","#c2"].forEach(s=>{if(me)$(s).value=me.email;$(s).readOnly=stu});
+  if(adm)cargarAdmin();
+  if(stu){
+    if(!auth.currentUser)await signInAnonymously(auth);
+    cargarMios();
+  }
+  route()}
+async function out(){try{await signOut(auth)}catch(e){}me=null;save();$("#g1").classList.remove("hide");$("#g2").classList.add("hide");$("#gem").value=$("#gpw").value="";location.hash="#inicio";session()}
+$("#uout").onclick=out;
+$("#gnext").onclick=()=>{const e=$("#gem").value.trim().toLowerCase();
+  if(STU.test(e)){me={email:e,role:"estudiante"};save();location.hash="#inicio";session();toast("Bienvenido(a). Ingresaste como estudiante.")}
+  else if(STF.test(e)){$("#g1").classList.add("hide");$("#g2").classList.remove("hide");$("#gwho").textContent=e;$("#gpw").focus()}
+  else toast("Usa tu correo institucional: @live.uleam.edu.ec (estudiantes) o @uleam.edu.ec (personal)")};
+$("#gback").onclick=()=>{$("#g2").classList.add("hide");$("#g1").classList.remove("hide")};
+$("#glogin").onclick=async()=>{const e=$("#gem").value.trim().toLowerCase(),p=$("#gpw").value;if(!allowed(e))return toast("Este correo no tiene permisos de administrador");
+  try{await signInWithEmailAndPassword(auth,e,p);me={email:e,role:"admin"}}
+  catch(x){if(ALLOW_DEMO_ADMIN&&e==="admin@uleam.edu.ec"&&p==="unilocate")me={email:e,role:"admin"};else return toast("Contraseña incorrecta o cuenta no registrada")}
+  $("#gpw").value="";location.hash="#admin";session();toast("Sesión de administrador iniciada")};
+$("#gem").onkeydown=e=>{if(e.key=="Enter")$("#gnext").click()};$("#gpw").onkeydown=e=>{if(e.key=="Enter")$("#glogin").click()};
 
-    if (archivoInput) {
-        const reader = new FileReader();
-        reader.readAsDataURL(archivoInput);
-        reader.onload = async function () {
-            await guardar(reader.result); 
-        };
-    } else {
-        await guardar("");
-    }
-};
-
-function stats(){
-    const n=items.length,en=items.filter(o=>o.est===EST[2]).length;
-    $("#pubstats").innerHTML=`<div class="stat"><b>${n}</b><small>Objetos Registrados</small></div><div class="stat"><b>${en}</b><small>Objetos Entregados</small></div><div class="stat"><b>${n-en}</b><small>En Punto Seguro</small></div>`;
-    $("#astats").innerHTML=`<div class="stat"><b>${n}</b><small>Objetos Registrados</small></div><div class="stat"><b>${en}</b><small>Entregados</small></div>`;
-}
-
-$("#go").onclick=()=>{if($("#u").value==="admin"&&$("#pw").value==="unilocate"){$("#login").hidden=true;$("#dash").hidden=false;toast("Sesión de administrador iniciada.")}else $("#lerr").textContent="Usuario o contraseña incorrectos."};
-
-function route(){const h=(location.hash||"#inicio").slice(1);const id=document.getElementById("v-"+h)?h:"inicio";
-document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));
-document.querySelectorAll("#nav a").forEach(a=>{if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+/* ===== RUTAS, TEMA E INICIO ===== */
+function route(){const h=(location.hash||"#inicio").slice(1),id=document.getElementById("v-"+h)?h:"inicio";
+  $$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));
+  $$("#nav a").forEach(a=>{a.getAttribute("href")==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});scrollTo(0,0)}
 addEventListener("hashchange",route);
-$("#dark").onclick=()=>{const r=document.documentElement,d=r.dataset.theme==="dark";r.dataset.theme=d?"":"dark";};
+const setTheme=t=>{document.documentElement.dataset.theme=t;$("#dark").innerHTML=bi(t=="dark"?"sun-fill":"moon-fill");try{localStorage.setItem("th",t)}catch(e){}};
+let th;try{th=localStorage.getItem("th")}catch(e){}setTheme(th||"light");$("#dark").onclick=()=>setTheme(document.documentElement.dataset.theme=="dark"?"light":"dark");
 
-route();
-cargarObjetosDeFirebase();
+dep($("#a6"),$("#a7"));dep($("#l3"),$("#l4"));opts($("#a2"),ck);opts($("#l10"),ck);opts($("#a8"),BL);opts($("#a13"),SPOTS);
+opts($("#fc"),ck,"Todas las categorías");opts($("#fb"),BL,"Todos los bloques");opts($("#fe"),EST,"Todos los estados");opts($("#ff"),fk,"Todas las facultades");opts($("#fk"),[],"Todas las carreras");
+$("#a5").value=new Date().toISOString().slice(0,10);
+$("#faclist").innerHTML=fk.map(f=>`<div class="fac-card"><h3>${esc(f)}</h3><ul>${FAC[f].map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`).join("");
+$("#yr").textContent="© "+new Date().getFullYear();
+
+/* Restaura sesión de administrador de Firebase Auth (si existe) y arranca */
+await new Promise(r=>{onAuthStateChanged(auth,u=>{if(u&&STF.test(u.email||"")&&allowed(u.email)){const era=me&&me.role=="admin";me={email:u.email,role:"admin"};if(!era)session()}else if(!u&&me&&me.role=="admin"&&!(ALLOW_DEMO_ADMIN&&me.email==="admin@uleam.edu.ec")){me=null;session()}r()})});
+session();cargarObjetosDeFirebase();
 </script>
 </body>
 </html>
+```[cite: 2]
